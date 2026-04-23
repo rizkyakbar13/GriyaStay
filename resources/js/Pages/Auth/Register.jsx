@@ -36,9 +36,9 @@ export default function Register() {
                     <div className="absolute inset-x-0 bottom-0 p-24 text-white z-10">
                         <div className="w-16 h-1 bg-emerald-500 mb-8 rounded-full"></div>
                         <h2 className="text-7xl font-bold mb-8 leading-[1.1] italic tracking-tighter font-outfit">
-                            Mulai <br/>Hunian <span className="text-emerald-400 font-serif not-italic text-5xl font-light underline underline-offset-8">Eksklusif.</span>
+                            Begin <br/>Exclusive <span className="text-emerald-400 font-serif not-italic text-5xl font-light underline underline-offset-8">Living.</span>
                         </h2>
-                        <p className="text-lg font-medium text-emerald-100/60 max-w-md leading-relaxed">Bergabunglah dengan komunitas eksklusif Griyastay dan nikmati standar hunian yang mendefinisikan kenyamanan masa depan.</p>
+                        <p className="text-lg font-medium text-emerald-100/60 max-w-md leading-relaxed">Join the exclusive Griyastay community and enjoy a residency standard that defines the comfort of the future.</p>
                     </div>
                 </div>
 
@@ -53,12 +53,12 @@ export default function Register() {
                                 <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z" /></svg>
                             </div>
                             <h1 className="text-5xl font-bold text-[#064E3B] mb-4 tracking-tighter italic font-outfit text-center lg:text-left">Register</h1>
-                            <p className="text-neutral-400 font-medium text-sm text-center lg:text-left">Daftarkan diri Anda untuk menjadi bagian dari Griyastay.</p>
+                            <p className="text-neutral-400 font-medium text-sm text-center lg:text-left">Sign up to become a part of the Griyastay experience.</p>
                         </div>
 
                         <form onSubmit={submit} className="space-y-6">
                             <div className="space-y-3">
-                                <label className="text-[10px] font-black uppercase tracking-[0.2em] text-neutral-400 ml-1">Nama Lengkap</label>
+                                <label className="text-[10px] font-black uppercase tracking-[0.2em] text-neutral-400 ml-1">Full Name</label>
                                 <div className="relative group">
                                     <div className="absolute inset-y-0 left-6 flex items-center text-neutral-300 group-focus-within:text-emerald-500 transition-colors">
                                         <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" /></svg>
@@ -71,7 +71,7 @@ export default function Register() {
                                         autoComplete="name"
                                         isFocused={true}
                                         onChange={(e) => setData('name', e.target.value)}
-                                        placeholder="Nama Lengkap Anda"
+                                        placeholder="Your Full Name"
                                         required
                                     />
                                 </div>
@@ -122,7 +122,7 @@ export default function Register() {
                                 </div>
 
                                 <div className="space-y-3">
-                                    <label className="text-[10px] font-black uppercase tracking-[0.2em] text-neutral-400 ml-1">Konfirmasi</label>
+                                    <label className="text-[10px] font-black uppercase tracking-[0.2em] text-neutral-400 ml-1">Confirm Password</label>
                                     <div className="relative group">
                                         <div className="absolute inset-y-0 left-6 flex items-center text-neutral-300 group-focus-within:text-emerald-500 transition-colors">
                                             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 00-2 2zm10-10V7a4 4 0 00-8 0v4h8z" /></svg>
@@ -155,12 +155,12 @@ export default function Register() {
                             
                             <div className="pt-10 text-center">
                                 <p className="text-[11px] font-bold text-neutral-400 uppercase tracking-widest">
-                                    Sudah memiliki akun?{' '}
+                                    Already have an account?{' '}
                                     <Link
                                         href={route('login')}
                                         className="text-emerald-600 hover:text-emerald-700 font-black underline underline-offset-4 decoration-2"
                                     >
-                                        Login Sekarang
+                                        Login Now
                                     </Link>
                                 </p>
                             </div>

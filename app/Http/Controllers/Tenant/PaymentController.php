@@ -10,6 +10,15 @@ use Illuminate\Support\Facades\Storage;
 
 class PaymentController extends Controller
 {
+    public function index()
+    {
+        return Inertia::render('Tenant/Finance/Index', [
+            'transactions' => FinanceTransaction::where('user_id', auth()->id())
+                ->latest()
+                ->get()
+        ]);
+    }
+
     public function checkout($id)
     {
         $transaction = FinanceTransaction::with('booking')->findOrFail($id);

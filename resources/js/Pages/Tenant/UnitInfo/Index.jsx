@@ -5,7 +5,7 @@ export default function Index({ unit = {} }) {
     // Sample data if empty
     const displayUnit = {
         number: '204',
-        type: 'Tipe Mawar',
+        type: 'Type Mawar',
         status: 'Occupied',
         period_start: '2026-04-01',
         period_end: '2026-10-01',

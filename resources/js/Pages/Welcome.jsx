@@ -27,15 +27,15 @@ export default function Welcome({ auth, roomTypes }) {
                             The Pinnacle of Living
                         </div>
                         <h1 className="text-5xl md:text-7xl font-bold text-[#064E3B] leading-[1.1] tracking-tighter">
-                            Eksklusivitas <br/> 
-                            Tanpa <span className="text-emerald-500 italic">Kompromi.</span>
+                            Exclusivity <br/> 
+                            Without <span className="text-emerald-500 italic">Compromise.</span>
                         </h1>
                         <p className="text-neutral-500 text-lg max-w-md leading-relaxed">
-                            Griyastay menawarkan standar hunian baru bagi Anda yang menghargai ketenangan, kebersihan, dan privasi di pusat kota.
+                            Griyastay offers a new standard of living for those who value tranquility, cleanliness, and privacy in the heart of the city.
                         </p>
                         <div className="pt-6">
-                            <Link href="#catalog" className="px-10 py-4 bg-[#064E3B] text-white font-bold rounded-xl hover:bg-emerald-800 transition-all shadow-2xl shadow-emerald-900/20 text-xs tracking-widest uppercase">
-                                Explore Collection
+                            <Link href={route('tenant.catalog')} className="px-10 py-4 bg-[#064E3B] text-white font-bold rounded-xl hover:bg-emerald-800 transition-all shadow-2xl shadow-emerald-900/20 text-xs tracking-widest uppercase">
+                                Explore Catalog
                             </Link>
                         </div>
                     </div>
@@ -83,14 +83,14 @@ export default function Welcome({ auth, roomTypes }) {
                             <div className="space-y-6">
                                 <div className="flex items-center gap-4">
                                     <span className="w-10 h-[1px] bg-emerald-500"></span>
-                                    <h3 className="text-[#064E3B] font-black uppercase tracking-[0.4em] text-[10px]">Filosofi & Visi</h3>
+                                    <h3 className="text-[#064E3B] font-black uppercase tracking-[0.4em] text-[10px]">Philosophy & Vision</h3>
                                 </div>
                                 <h2 className="text-6xl font-bold text-[#064E3B] tracking-tighter leading-[1.1] italic font-outfit">
-                                    Menciptakan <br/>
-                                    <span className="text-emerald-500 font-serif">Ketenangan Absolut.</span>
+                                    Creating <br/>
+                                    <span className="text-emerald-500 font-serif">Absolute Tranquility.</span>
                                 </h2>
                                 <p className="text-neutral-500 text-lg leading-relaxed font-medium max-w-xl">
-                                    Di Griyastay, kami percaya bahwa hunian bukan hanya soal tempat berteduh, tapi tentang bagaimana ruang tersebut membentuk kualitas hidup Anda.
+                                    At Griyastay, we believe that a residence is not just about shelter, but about how the space shapes the quality of your life.
                                 </p>
                             </div>
 
@@ -102,8 +102,8 @@ export default function Welcome({ auth, roomTypes }) {
                                             <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" /></svg>
                                         </div>
                                         <div className="space-y-1">
-                                            <h4 className="text-[#064E3B] font-bold text-lg">Keamanan & Privasi</h4>
-                                            <p className="text-neutral-400 text-sm leading-relaxed">Sistem akses modern dan lingkungan yang tenang untuk ketenangan pikiran Anda.</p>
+                                            <h4 className="text-[#064E3B] font-bold text-lg">Security & Privacy</h4>
+                                            <p className="text-neutral-400 text-sm leading-relaxed">Modern access systems and a peaceful environment for your peace of mind.</p>
                                         </div>
                                     </div>
                                 </div>
@@ -114,8 +114,8 @@ export default function Welcome({ auth, roomTypes }) {
                                             <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" /></svg>
                                         </div>
                                         <div className="space-y-1">
-                                            <h4 className="text-[#064E3B] font-bold text-lg">Kualitas Premium</h4>
-                                            <p className="text-neutral-400 text-sm leading-relaxed">Setiap detail furnitur dan fasilitas dipilih untuk kenyamanan jangka panjang.</p>
+                                            <h4 className="text-[#064E3B] font-bold text-lg">Premium Quality</h4>
+                                            <p className="text-neutral-400 text-sm leading-relaxed">Every furniture detail and facility is selected for long-term comfort.</p>
                                         </div>
                                     </div>
                                 </div>
@@ -138,10 +138,10 @@ export default function Welcome({ auth, roomTypes }) {
                             <h3 className="text-[#064E3B] font-black uppercase tracking-[0.3em] text-[9px]">Exclusive Collection</h3>
                         </div>
                         <h2 className="text-6xl font-bold text-[#064E3B] tracking-tighter italic font-outfit leading-tight">
-                            Pilih Ruang <br/>
-                            <span className="text-emerald-500 font-serif">Privasi Anda.</span>
+                            Choose Your <br/>
+                            <span className="text-emerald-500 font-serif">Private Space.</span>
                         </h2>
-                        <p className="text-neutral-400 text-base font-medium max-w-xl mx-auto leading-relaxed">Setiap unit di Griyastay dirancang untuk memberikan harmoni antara kenyamanan modern dan ketenangan visual.</p>
+                        <p className="text-neutral-400 text-base font-medium max-w-xl mx-auto leading-relaxed">Each unit at Griyastay is designed to provide harmony between modern comfort and visual tranquility.</p>
                     </div>
 
                     <div className="grid md:grid-cols-2 gap-10 lg:gap-16 max-w-5xl mx-auto">
@@ -237,11 +237,11 @@ export default function Welcome({ auth, roomTypes }) {
                                     <h3 className="text-[#064E3B] font-black uppercase tracking-[0.4em] text-[10px]">Support & Inquiries</h3>
                                 </div>
                                 <h2 className="text-5xl font-bold text-[#064E3B] tracking-tighter italic">
-                                    Ada Pertanyaan? <br/>
-                                    <span className="text-emerald-500 font-serif">Kami Siap Membantu.</span>
+                                    Any Questions? <br/>
+                                    <span className="text-emerald-500 font-serif">We Are Here to Help.</span>
                                 </h2>
                                 <p className="text-neutral-500 text-lg leading-relaxed font-medium">
-                                    Apakah Anda calon penghuni yang ingin bertanya tentang ketersediaan kamar, atau tenant aktif yang memerlukan bantuan teknis? Hubungi tim kami sekarang.
+                                    Are you a prospective resident looking to ask about room availability, or an active tenant in need of technical assistance? Contact our team now.
                                 </p>
                             </div>
 
@@ -250,14 +250,14 @@ export default function Welcome({ auth, roomTypes }) {
                                     <div className="w-12 h-12 bg-emerald-50 text-emerald-600 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
                                         <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path></svg>
                                     </div>
-                                    <h4 className="font-bold text-[#064E3B] mb-2">Cek Ketersediaan</h4>
-                                    <p className="text-xs text-neutral-400 mb-6 font-medium">Tanyakan slot kamar kosong langsung ke admin via WhatsApp.</p>
+                                    <h4 className="font-bold text-[#064E3B] mb-2">Check Availability</h4>
+                                    <p className="text-xs text-neutral-400 mb-6 font-medium">Ask for available room slots directly to the admin via WhatsApp.</p>
                                     <a 
-                                        href="https://wa.me/6281234567890?text=Halo%20Admin%20Griyastay,%20saya%20ingin%20bertanya%20mengenai%20ketersediaan%20kamar..." 
+                                        href="https://wa.me/6281234567890?text=Hello%20Admin%20Griyastay,%20I'm%20inquiring%20about%20room%20availability..." 
                                         target="_blank"
                                         className="text-[10px] font-black uppercase tracking-widest text-emerald-600 hover:text-emerald-700 flex items-center gap-2"
                                     >
-                                        Chat Sekarang <span>→</span>
+                                        Chat Now <span>→</span>
                                     </a>
                                 </div>
 
@@ -265,13 +265,13 @@ export default function Welcome({ auth, roomTypes }) {
                                     <div className="w-12 h-12 bg-emerald-50 text-emerald-600 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
                                         <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
                                     </div>
-                                    <h4 className="font-bold text-[#064E3B] mb-2">Pusat Bantuan</h4>
-                                    <p className="text-xs text-neutral-400 mb-6 font-medium">Layanan helpdesk khusus untuk tenant yang sudah terdaftar.</p>
+                                    <h4 className="font-bold text-[#064E3B] mb-2">Support Center</h4>
+                                    <p className="text-xs text-neutral-400 mb-6 font-medium">Specialized helpdesk service for registered tenants.</p>
                                     <Link 
                                         href={auth?.user ? route('tenant.helpdesk') : route('login')}
                                         className="text-[10px] font-black uppercase tracking-widest text-emerald-600 hover:text-emerald-700 flex items-center gap-2"
                                     >
-                                        Kirim Pesan <span>→</span>
+                                        Send Message <span>→</span>
                                     </Link>
                                 </div>
                             </div>

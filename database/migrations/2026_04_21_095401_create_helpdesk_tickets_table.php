@@ -18,6 +18,7 @@ return new class extends Migration
             $table->text('description');
             $table->string('status')->default('pending'); // pending, in_progress, resolved
             $table->string('room_number')->nullable();
+            $table->text('admin_response')->nullable();
             $table->timestamps();
         });
     }

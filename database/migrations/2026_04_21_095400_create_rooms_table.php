@@ -16,6 +16,7 @@ return new class extends Migration
             $table->foreignId('room_type_id')->constrained()->cascadeOnDelete();
             $table->string('room_number');
             $table->enum('status', ['empty', 'occupied'])->default('empty');
+            $table->string('occupant_name')->nullable();
             $table->timestamps();
         });
     }

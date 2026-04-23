@@ -23,8 +23,16 @@ class DatabaseSeeder extends Seeder
             'role' => 'admin',
         ]);
 
+        // Add Tenant User
+        User::factory()->create([
+            'name' => 'Rizky Akbar',
+            'email' => 'tenant@griyastay.com',
+            'password' => bcrypt('password'),
+            'role' => 'tenant',
+        ]);
+
         // Add Room Types
-        \App\Models\RoomType::create([
+        $melati = \App\Models\RoomType::create([
             'name' => 'Tipe Melati',
             'base_price' => 1500000,
             'features_json' => [
@@ -35,7 +43,7 @@ class DatabaseSeeder extends Seeder
             ],
         ]);
 
-        \App\Models\RoomType::create([
+        $mawar = \App\Models\RoomType::create([
             'name' => 'Tipe Mawar',
             'base_price' => 2200000,
             'features_json' => [
@@ -46,5 +54,11 @@ class DatabaseSeeder extends Seeder
                 'Fast Wi-Fi',
             ],
         ]);
+
+        // Add Rooms
+        \App\Models\Room::create(['room_type_id' => $melati->id, 'room_number' => 'Melati 01', 'status' => 'empty']);
+        \App\Models\Room::create(['room_type_id' => $melati->id, 'room_number' => 'Melati 02', 'status' => 'empty']);
+        \App\Models\Room::create(['room_type_id' => $mawar->id, 'room_number' => 'Mawar 01', 'status' => 'empty']);
+        \App\Models\Room::create(['room_type_id' => $mawar->id, 'room_number' => 'Mawar 02', 'status' => 'empty']);
     }
 }

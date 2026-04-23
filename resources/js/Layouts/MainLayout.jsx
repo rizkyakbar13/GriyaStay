@@ -7,26 +7,42 @@ export default function MainLayout({ children }) {
     const { auth } = props;
     const [scrolled, setScrolled] = useState(false);
 
+    const [activeSection, setActiveSection] = useState('');
+
     useEffect(() => {
         const handleScroll = () => {
             setScrolled(window.scrollY > 50);
+
+            // Scroll Spy Logic for Home Page
+            if (window.location.pathname === '/') {
+                const sections = ['home', 'about', 'catalog', 'support'];
+                const current = sections.find(section => {
+                    const el = document.getElementById(section);
+                    if (el) {
+                        const rect = el.getBoundingClientRect();
+                        return rect.top >= -100 && rect.top <= 300;
+                    }
+                    return false;
+                });
+                if (current) setActiveSection(current);
+            }
         };
         window.addEventListener('scroll', handleScroll);
         return () => window.removeEventListener('scroll', handleScroll);
     }, []);
 
     const navLinks = [
-        { name: 'Home', href: '/#home' },
-        { name: 'About', href: '/#about' },
-        { name: 'Catalog', href: '/#catalog' },
-        { name: 'Helpdesk', href: auth?.user ? route('tenant.helpdesk') : '/#support' },
+        { name: 'Home', href: '/', section: 'home' },
+        { name: 'About', href: window.location.pathname === '/' ? '#about' : route('about'), section: 'about' },
+        { name: 'Catalog', href: window.location.pathname === '/' ? '#catalog' : route('tenant.catalog'), section: 'catalog' },
+        { name: 'Helpdesk', href: auth?.user ? route('tenant.helpdesk') : '#support', section: 'support' },
     ];
 
     return (
         <div className="min-h-screen bg-white text-neutral-900 font-sans selection:bg-emerald-800 selection:text-white">
             {/* Professional Forest Green Navbar */}
             <nav className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
-                scrolled ? 'bg-white shadow-md py-4' : 'bg-white/95 backdrop-blur-sm py-6'
+                scrolled ? 'bg-white/95 backdrop-blur-md shadow-lg py-4' : 'bg-white/95 backdrop-blur-sm py-6'
             }`}>
                 <div className="max-w-7xl mx-auto px-6 lg:px-12 flex justify-between items-center">
                     <Link href="/" className="flex items-center space-x-3">
@@ -43,15 +59,24 @@ export default function MainLayout({ children }) {
 
                     {/* Navigation Menu */}
                     <div className="hidden md:flex items-center space-x-12">
-                        {navLinks.map((link) => (
-                            <Link 
-                                key={link.name} 
-                                href={link.href} 
-                                className="text-[11px] font-bold uppercase tracking-widest text-neutral-500 hover:text-[#064E3B] transition-colors"
-                            >
-                                {link.name}
-                            </Link>
-                        ))}
+                        {navLinks.map((link) => {
+                            const isActive = activeSection === link.section || url === link.href || (url === '/' && link.href === '#home');
+                            
+                            return (
+                                <Link 
+                                    key={link.name} 
+                                    href={link.href} 
+                                    className={`text-[11px] font-black uppercase tracking-widest transition-all relative group ${
+                                        isActive ? 'text-[#064E3B]' : 'text-neutral-400 hover:text-[#064E3B]'
+                                    }`}
+                                >
+                                    {link.name}
+                                    <span className={`absolute -bottom-2 left-0 h-1 bg-emerald-500 rounded-full transition-all duration-500 ${
+                                        isActive ? 'w-full' : 'w-0 group-hover:w-full'
+                                    }`}></span>
+                                </Link>
+                            );
+                        })}
                     </div>
 
                     {/* Refined & Simple Auth Area */}
@@ -99,15 +124,6 @@ export default function MainLayout({ children }) {
                 {children}
             </main>
 
-            {/* Floating WhatsApp Button */}
-            <a 
-                href="https://wa.me/6281234567890?text=Halo%20Admin%20Griyastay,%20saya%20ingin%20bertanya%20mengenai..." 
-                target="_blank"
-                className="fixed bottom-10 right-10 z-[60] bg-[#25D366] text-white w-14 h-14 rounded-full shadow-2xl flex items-center justify-center hover:scale-110 transition-all duration-300"
-            >
-                <svg className="w-8 h-8 fill-white" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.767 5.767 0 1.267.405 2.436 1.094 3.391l-.718 2.628 2.688-.705c.827.464 1.776.732 2.788.732 3.161 0 5.733-2.572 5.733-5.733-.001-3.169-2.579-5.747-5.718-5.747zm3.111 8.216c-.161.454-.805.811-1.127.859-.322.048-.737.081-1.228-.112-.491-.194-1.17-.432-1.996-1.168-.66-.588-1.109-1.309-1.109-1.309s-.048-.065-.048-.114c0-.048.048-.113.048-.113.097-.097.226-.226.339-.339.113-.113.145-.194.226-.324.081-.13.048-.258.016-.388l-.485-1.164c-.161-.388-.339-.324-.485-.324-.145-.016-.307-.016-.468-.016-.161 0-.419.065-.63.291s-.824.811-.824 1.979c0 1.165.84 2.296.953 2.458.113.162 1.649 2.52 3.999 3.538 2.349 1.018 2.349.679 2.775.63.426-.048 1.373-.55 1.567-1.083.194-.533.194-.986.136-1.083zM12 0C5.38 0 0 5.404 0 12.06c0 2.129.547 4.143 1.517 5.9l-1.517 5.54 5.617-1.464c1.71.91 3.65 1.42 5.7 1.42C18.62 23.456 24 18.052 24 11.396 24 4.74 18.62 0 12 0z"/></svg>
-            </a>
-
             {/* Premium Footer */}
             <footer className="bg-[#0b1b16] py-20 px-6 lg:px-20 text-neutral-400 border-t border-emerald-900/30">
                 <div className="max-w-7xl mx-auto grid md:grid-cols-4 gap-16 text-left">
@@ -118,18 +134,18 @@ export default function MainLayout({ children }) {
                             </div>
                             <span className="text-2xl font-black tracking-tighter">GRIYA<span className="text-emerald-500">STAY</span></span>
                         </div>
-                        <p className="text-sm font-medium opacity-80 leading-relaxed">Hunian eksklusif dengan fasilitas premium untuk generasi produktif. Kenyamanan Anda adalah prioritas kami.</p>
+                        <p className="text-sm font-medium opacity-80 leading-relaxed">Exclusive residence with premium facilities for the productive generation. Your comfort is our priority.</p>
                     </div>
                     <div>
-                        <h4 className="text-white font-bold mb-8 uppercase tracking-[0.2em] text-[10px]">Akses Cepat</h4>
+                        <h4 className="text-white font-bold mb-8 uppercase tracking-[0.2em] text-[10px]">Quick Access</h4>
                         <ul className="space-y-4 text-sm font-bold uppercase tracking-wider text-[11px]">
-                            <li><Link href="/" className="hover:text-emerald-400 transition">Koleksi Kamar</Link></li>
-                            <li><Link href="/tenant/helpdesk" className="hover:text-emerald-400 transition">Pusat Bantuan</Link></li>
-                            <li><Link href="/#about" className="hover:text-emerald-400 transition">Tentang Kami</Link></li>
+                            <li><Link href={route('tenant.catalog')} className="hover:text-emerald-400 transition">Room Catalog</Link></li>
+                            <li><Link href={auth?.user ? route('tenant.helpdesk') : route('login')} className="hover:text-emerald-400 transition">Support Center</Link></li>
+                            <li><Link href={window.location.pathname === '/' ? '#about' : route('about')} className="hover:text-emerald-400 transition">About Us</Link></li>
                         </ul>
                     </div>
                     <div>
-                        <h4 className="text-white font-bold mb-8 uppercase tracking-[0.2em] text-[10px]">Kontak</h4>
+                        <h4 className="text-white font-bold mb-8 uppercase tracking-[0.2em] text-[10px]">Contact</h4>
                         <ul className="space-y-4 text-sm">
                             <li className="flex items-center space-x-3 italic">
                                 <span className="text-emerald-500">•</span>
@@ -142,8 +158,8 @@ export default function MainLayout({ children }) {
                         </ul>
                     </div>
                     <div>
-                        <h4 className="text-white font-bold mb-8 uppercase tracking-[0.2em] text-[10px]">Lokasi</h4>
-                        <p className="text-sm italic">Jl. Eksklusif No. 1, Jakarta Selatan, Indonesia</p>
+                        <h4 className="text-white font-bold mb-8 uppercase tracking-[0.2em] text-[10px]">Location</h4>
+                        <p className="text-sm italic">Jl. Exclusive No. 1, South Jakarta, Indonesia</p>
                     </div>
                 </div>
             </footer>

@@ -36,9 +36,9 @@ export default function Login({ status, canResetPassword }) {
                     <div className="absolute inset-x-0 bottom-0 p-24 text-white z-10">
                         <div className="w-16 h-1 bg-emerald-500 mb-8 rounded-full"></div>
                         <h2 className="text-7xl font-bold mb-8 leading-[1.1] italic tracking-tighter font-outfit">
-                            Selamat <br/>Datang <span className="text-emerald-400 font-serif not-italic text-5xl font-light underline underline-offset-8">Kembali.</span>
+                            Welcome <br/>Back <span className="text-emerald-400 font-serif not-italic text-5xl font-light underline underline-offset-8">Again.</span>
                         </h2>
-                        <p className="text-lg font-medium text-emerald-100/60 max-w-md leading-relaxed">Kelola hunian Anda dengan kemudahan standar butik yang dirancang khusus untuk kenyamanan Anda di Griyastay.</p>
+                        <p className="text-lg font-medium text-emerald-100/60 max-w-md leading-relaxed">Manage your residence with the ease of boutique standards designed specifically for your comfort at Griyastay.</p>
                     </div>
                 </div>
 
@@ -53,7 +53,7 @@ export default function Login({ status, canResetPassword }) {
                                 <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" /></svg>
                             </div>
                             <h1 className="text-5xl font-bold text-[#064E3B] mb-4 tracking-tighter italic font-outfit text-center lg:text-left">Sign In</h1>
-                            <p className="text-neutral-400 font-medium text-sm text-center lg:text-left">Masukkan akun Griyastay Anda untuk melanjutkan.</p>
+                            <p className="text-neutral-400 font-medium text-sm text-center lg:text-left">Enter your Griyastay credentials to continue.</p>
                         </div>
 
                         {status && (
@@ -122,7 +122,7 @@ export default function Login({ status, canResetPassword }) {
                                         onChange={(e) => setData('remember', e.target.checked)}
                                         className="w-5 h-5 text-emerald-600 border-neutral-200 rounded-lg focus:ring-emerald-500/20 bg-neutral-50"
                                     />
-                                    <span className="ms-3 text-[11px] font-bold text-neutral-400 group-hover:text-[#064E3B] transition-colors uppercase tracking-widest">Ingat Saya</span>
+                                    <span className="ms-3 text-[11px] font-bold text-neutral-400 group-hover:text-[#064E3B] transition-colors uppercase tracking-widest">Remember Me</span>
                                 </label>
                             </div>
 
@@ -138,9 +138,9 @@ export default function Login({ status, canResetPassword }) {
 
                             <div className="pt-10 text-center">
                                 <p className="text-[11px] font-bold text-neutral-400 uppercase tracking-widest">
-                                    Belum memiliki akun?{' '}
+                                    Don't have an account?{' '}
                                     <Link href={route('register')} className="text-emerald-600 hover:text-emerald-700 font-black underline underline-offset-4 decoration-2">
-                                        Daftar Sekarang
+                                        Register Now
                                     </Link>
                                 </p>
                             </div>

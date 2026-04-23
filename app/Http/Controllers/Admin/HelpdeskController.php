@@ -19,12 +19,16 @@ class HelpdeskController extends Controller
     public function updateStatus(Request $request, $id)
     {
         $validated = $request->validate([
-            'status' => 'required|in:pending,in_progress,resolved'
+            'status' => 'required|in:pending,in_progress,resolved',
+            'admin_response' => 'nullable|string'
         ]);
-
+ 
         $ticket = HelpdeskTicket::findOrFail($id);
-        $ticket->update(['status' => $validated['status']]);
-
-        return back()->with('success', 'Ticket status updated.');
+        $ticket->update([
+            'status' => $validated['status'],
+            'admin_response' => $validated['admin_response']
+        ]);
+ 
+        return back()->with('success', 'Ticket status updated and notification triggered.');
     }
 }

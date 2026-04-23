@@ -12,6 +12,13 @@ use Inertia\Inertia;
 
 class BookingController extends Controller
 {
+    public function catalog()
+    {
+        return Inertia::render('Tenant/Catalog', [
+            'roomTypes' => RoomType::all(),
+        ]);
+    }
+
     public function create(Request $request)
     {
         $roomType = null;
@@ -43,6 +50,7 @@ class BookingController extends Controller
             'room_type_id' => $request->room_type_id,
             'start_date' => $request->start_date,
             'end_date' => Carbon::parse($request->start_date)->addMonths((int) $request->duration_months),
+            'tenant_name' => $request->tenant_name,
             'total_price' => $totalAmount,
             'status' => 'pending',
         ]);

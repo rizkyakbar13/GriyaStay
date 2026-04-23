@@ -12,6 +12,7 @@ class HelpdeskTicket extends Model
         'description',
         'room_number',
         'status',
+        'admin_response',
     ];
 
     public function user() { return $this->belongsTo(User::class); }
