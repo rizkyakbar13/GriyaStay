@@ -64,4 +64,45 @@ class FinanceService
             'note' => null
         ]);
     }
+
+    /**
+     * Create a manual offline booking entry.
+     */
+    public function createManualEntry(array $data, $adminId)
+    {
+        $room = \App\Models\Room::findOrFail($data['room_id']);
+        
+        $room->update([
+            'status' => 'occupied',
+            'occupant_name' => $data['tenant_name'],
+        ]);
+        
+        return FinanceTransaction::create([
+            'user_id' => $adminId,
+            'booking_id' => null,
+            'tenant_name' => $data['tenant_name'],
+            'billing_month' => \Carbon\Carbon::now()->format('F Y'),
+            'amount' => $data['amount'],
+            'status' => 'paid',
+            'notes' => 'Manual Offline Booking: ' . $data['tenant_name']
+        ]);
+    }
+    /**
+     * Upload a payment receipt for a transaction.
+     */
+    public function uploadReceipt($id, $file)
+    {
+        $transaction = FinanceTransaction::findOrFail($id);
+        
+        if ($file) {
+            $path = $file->store('receipts', 'public');
+            
+            return $transaction->update([
+                'payment_receipt_path' => $path,
+                'status' => 'pending'
+            ]);
+        }
+        
+        return false;
+    }
 }

@@ -36,7 +36,6 @@ export default function MainLayout({ children }) {
         { name: 'About', href: window.location.pathname === '/' ? '#about' : route('about'), section: 'about' },
         { name: 'Catalog', href: window.location.pathname === '/' ? '#catalog' : route('tenant.catalog'), section: 'catalog' },
         { name: 'Helpdesk', href: auth?.user ? route('tenant.helpdesk') : '#support', section: 'support' },
-        ...(auth?.user && auth.user.role === 'tenant' ? [{ name: 'Billing', href: route('tenant.finance'), section: 'billing' }] : []),
     ];
 
     return (

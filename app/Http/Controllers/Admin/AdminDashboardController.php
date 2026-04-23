@@ -8,14 +8,17 @@ use Carbon\Carbon;
 use App\Models\Room;
 use App\Models\FinanceTransaction;
 use App\Services\DashboardService;
+use App\Services\FinanceService;
 
 class AdminDashboardController extends Controller
 {
     protected $dashboardService;
+    protected $financeService;
 
-    public function __construct(DashboardService $dashboardService)
+    public function __construct(DashboardService $dashboardService, FinanceService $financeService)
     {
         $this->dashboardService = $dashboardService;
+        $this->financeService = $financeService;
     }
 
     public function stats()
@@ -34,22 +37,7 @@ class AdminDashboardController extends Controller
             'entry_date' => 'required|date',
         ]);
 
-        // Update Room
-        $room = Room::findOrFail($validated['room_id']);
-        $room->update([
-            'status' => 'occupied',
-            'occupant_name' => $validated['tenant_name'],
-        ]);
-        
-        FinanceTransaction::create([
-            'user_id' => auth()->id(), // Admin as creator
-            'booking_id' => null,
-            'tenant_name' => $validated['tenant_name'],
-            'billing_month' => Carbon::now()->format('F Y'),
-            'amount' => $validated['amount'],
-            'status' => 'paid',
-            'notes' => 'Manual Offline Booking: ' . $validated['tenant_name']
-        ]);
+        $this->financeService->createManualEntry($validated, auth()->id());
 
         return response()->json(['success' => true]);
     }

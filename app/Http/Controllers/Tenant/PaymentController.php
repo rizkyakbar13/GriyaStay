@@ -42,16 +42,7 @@ class PaymentController extends Controller
 
     public function uploadReceipt(UploadReceiptRequest $request, $id)
     {
-        $transaction = \App\Models\FinanceTransaction::findOrFail($id);
-        
-        if ($request->hasFile('receipt')) {
-            $path = $request->file('receipt')->store('receipts', 'public');
-            
-            $transaction->update([
-                'payment_receipt_path' => $path,
-                'status' => 'pending'
-            ]);
-        }
+        $this->financeService->uploadReceipt($id, $request->file('receipt'));
 
         return redirect()->route('tenant.finance')->with('success', 'Receipt uploaded. Waiting for admin verification.');
     }

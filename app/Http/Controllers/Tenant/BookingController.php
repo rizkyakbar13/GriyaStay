@@ -12,20 +12,23 @@ use Inertia\Inertia;
 
 use App\Http\Requests\Tenant\StoreBookingRequest;
 use App\Services\BookingService;
+use App\Services\RoomService;
 
 class BookingController extends Controller
 {
     protected $bookingService;
+    protected $roomService;
 
-    public function __construct(BookingService $bookingService)
+    public function __construct(BookingService $bookingService, RoomService $roomService)
     {
         $this->bookingService = $bookingService;
+        $this->roomService = $roomService;
     }
 
     public function catalog()
     {
         return Inertia::render('Tenant/Catalog', [
-            'roomTypes' => RoomType::all(),
+            'roomTypes' => $this->roomService->getAllRoomTypes(),
         ]);
     }
 
@@ -33,12 +36,12 @@ class BookingController extends Controller
     {
         $roomType = null;
         if ($request->has('room_type')) {
-            $roomType = RoomType::find($request->room_type);
+            $roomType = $this->roomService->getAllRoomTypes()->find($request->room_type);
         }
 
         return Inertia::render('Tenant/Booking/Create', [
             'roomType' => $roomType,
-            'allRoomTypes' => RoomType::all(),
+            'allRoomTypes' => $this->roomService->getAllRoomTypes(),
         ]);
     }
 

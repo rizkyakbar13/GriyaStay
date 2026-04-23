@@ -209,13 +209,32 @@ export default function Welcome({ auth, roomTypes }) {
                                             </div>
                                         </div>
 
-                                        <div className="pt-6 mt-auto">
+                                        <div className="pt-6 mt-auto space-y-4">
+                                            <div className="flex items-center justify-between px-2">
+                                                <div className="flex items-center gap-2">
+                                                    <div className={`w-2 h-2 rounded-full ${room.available_rooms_count > 0 ? 'bg-emerald-500 animate-pulse' : 'bg-red-500'}`}></div>
+                                                    <span className={`text-[10px] font-black uppercase tracking-widest ${room.available_rooms_count > 0 ? 'text-emerald-600' : 'text-red-500'}`}>
+                                                        {room.available_rooms_count > 0 ? `${room.available_rooms_count} Units Available` : 'Sold Out'}
+                                                    </span>
+                                                </div>
+                                                <span className="text-[8px] font-bold text-neutral-300 uppercase tracking-widest italic">Real-time Status</span>
+                                            </div>
+
                                             <Link 
-                                                href={auth?.user ? route('tenant.booking', { room_type: room.id }) : route('login')} 
-                                                className="w-full py-5 bg-[#064E3B] text-white rounded-2xl font-black text-[10px] uppercase tracking-[0.3em] text-center shadow-2xl shadow-emerald-900/20 hover:bg-emerald-800 transition-all active:scale-95 flex items-center justify-center gap-3"
+                                                href={auth?.user ? (room.available_rooms_count > 0 ? route('tenant.booking', { room_type: room.id }) : '#') : route('login')} 
+                                                className={`w-full py-5 rounded-2xl font-black text-[10px] uppercase tracking-[0.3em] text-center shadow-2xl transition-all flex items-center justify-center gap-3 ${
+                                                    room.available_rooms_count > 0 
+                                                    ? 'bg-[#064E3B] text-white shadow-emerald-900/20 hover:bg-emerald-800 active:scale-95' 
+                                                    : 'bg-neutral-100 text-neutral-400 cursor-not-allowed border border-neutral-200 shadow-none'
+                                                }`}
                                             >
-                                                Booking Now
-                                                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M14 5l7 7-7 7" /></svg>
+                                                {room.available_rooms_count > 0 ? 'Booking Now' : 'Fully Booked'}
+                                                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                    {room.available_rooms_count > 0 
+                                                        ? <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M14 5l7 7-7 7" />
+                                                        : <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728L5.636 5.636" />
+                                                    }
+                                                </svg>
                                             </Link>
                                         </div>
                                     </div>
