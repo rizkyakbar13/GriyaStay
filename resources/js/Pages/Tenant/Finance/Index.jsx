@@ -1,9 +1,11 @@
 import MainLayout from '@/Layouts/MainLayout';
-import { Head, usePage } from '@inertiajs/react';
+import { Head } from '@inertiajs/react';
+import TransactionTable from './Partials/TransactionTable';
 
-export default function Index({ transactions = [] }) {
-    const { auth } = usePage().props;
-    
+export default function Index({ transactions }) {
+    // transactions.data because of API Resource collection wrapper
+    const transactionData = transactions.data || [];
+
     const formatPrice = (price) => {
         return new Intl.NumberFormat('id-ID', {
             style: 'currency',
@@ -14,72 +16,44 @@ export default function Index({ transactions = [] }) {
 
     return (
         <MainLayout>
-            <Head title="Finance & Billing - Griyastay" />
-            <div className="pt-32 pb-24 px-6 lg:px-20 bg-[#FDFCFB] min-h-screen">
-                <div className="max-w-5xl mx-auto">
-                    <div className="mb-16">
-                        <span className="text-emerald-600 font-bold tracking-[0.4em] text-[10px] uppercase mb-4 block italic">Financial Status</span>
-                        <h1 className="text-5xl lg:text-7xl font-black text-[#2D241E] leading-none font-serif italic tracking-tighter">Billing & <br/><span className="text-emerald-600 not-italic">Verification.</span></h1>
+            <Head title="Billing & Finance - Griyastay" />
+            
+            <div className="py-24 px-6 lg:px-12 bg-[#FDFCFB] min-h-screen">
+                <div className="max-w-7xl mx-auto space-y-16">
+                    
+                    {/* Header Section */}
+                    <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-12">
+                        <div className="space-y-6">
+                            <div className="flex items-center gap-4">
+                                <div className="w-12 h-[2px] bg-emerald-500"></div>
+                                <h3 className="text-[#064E3B] font-black uppercase tracking-[0.4em] text-[10px]">Financials</h3>
+                            </div>
+                            <h1 className="text-6xl font-black text-[#064E3B] tracking-tighter italic font-outfit leading-none">Billing <br /> <span className="text-emerald-500 not-italic font-serif">Statement.</span></h1>
+                            <p className="text-neutral-500 text-lg leading-relaxed font-medium max-w-xl">Monitor your payment history, download receipts, and manage your monthly unit dues.</p>
+                        </div>
+                        
+                        <div className="bg-[#064E3B] p-10 rounded-[3rem] text-white shadow-2xl shadow-emerald-950/20 relative overflow-hidden group min-w-[320px]">
+                            <div className="absolute top-0 right-0 w-32 h-32 bg-emerald-400 rounded-full blur-3xl -mr-16 -mt-16 opacity-20 group-hover:opacity-40 transition-opacity"></div>
+                            <p className="text-[10px] font-black uppercase tracking-[0.3em] text-emerald-400 mb-4">Total Dues Outstanding</p>
+                            <h2 className="text-4xl font-black font-outfit tracking-tighter leading-none mb-2">
+                                {formatPrice(
+                                    transactionData.filter(tx => tx.status !== 'paid').reduce((acc, tx) => acc + parseFloat(tx.amount), 0)
+                                )}
+                            </h2>
+                            <p className="text-emerald-200/50 text-[10px] font-black uppercase tracking-widest italic">Updated Real-time</p>
+                        </div>
                     </div>
 
-                    <div className="grid lg:grid-cols-3 gap-12 mb-16">
-                        <div className="lg:col-span-1 space-y-8">
-                            <div className="bg-[#064E3B] rounded-[2.5rem] p-10 text-white shadow-2xl relative overflow-hidden group">
-                                <div className="absolute top-0 right-0 w-32 h-32 bg-emerald-400/10 rounded-full blur-3xl"></div>
-                                <p className="text-[10px] font-black text-white/40 uppercase tracking-widest mb-2 relative z-10">Monthly Charge</p>
-                                <p className="text-3xl font-black italic relative z-10">{transactions[0]?.status === 'paid' ? 'Fully Paid' : formatPrice(transactions[0]?.amount || 0)}</p>
-                                
-                                {transactions[0]?.status !== 'paid' && (
-                                    <button className="mt-8 w-full py-4 bg-white text-[#064E3B] rounded-xl font-black text-[9px] uppercase tracking-widest transition-all shadow-xl hover:scale-105">Make Payment</button>
-                                )}
-                            </div>
+                    {/* Table Component */}
+                    <TransactionTable transactions={transactionData} />
 
-                            <div className="bg-white rounded-[2.5rem] p-10 border border-[#F5F2F0] shadow-xl">
-                                <p className="text-[10px] font-black text-[#8C837D] uppercase tracking-widest mb-6 block">Payment Details</p>
-                                <div className="flex items-center gap-4 py-4">
-                                    <div className="w-10 h-10 bg-emerald-50 rounded-lg flex items-center justify-center text-emerald-600 font-black italic text-xs">BCA</div>
-                                    <div className="text-[10px] font-bold text-[#2D241E]">883-049-2332 <br/> <span className="opacity-40 uppercase tracking-widest">Griyastay Admin</span></div>
-                                </div>
-                            </div>
+                    {/* Help Section */}
+                    <div className="bg-neutral-50 rounded-[3rem] p-12 border border-neutral-100 flex flex-col md:flex-row items-center justify-between gap-8">
+                        <div className="space-y-2 text-center md:text-left">
+                            <h4 className="text-xl font-black text-[#064E3B] uppercase tracking-tighter">Need Payment Assistance?</h4>
+                            <p className="text-neutral-400 text-sm font-medium">Contact our billing department if you encounter issues with your statement.</p>
                         </div>
-
-                        <div className="lg:col-span-2 space-y-8">
-                            <div className="flex items-center justify-between px-4">
-                                <h3 className="text-xl font-black text-[#2D241E] italic font-serif">Verification History</h3>
-                                <div className="h-1 flex-1 mx-8 bg-neutral-100 rounded-full"></div>
-                            </div>
-
-                            <div className="space-y-6">
-                                {transactions && transactions.map((tx) => (
-                                    <div key={tx.id} className="bg-white rounded-[2rem] p-8 border border-[#F5F2F0] shadow-sm flex flex-col sm:flex-row justify-between items-center gap-6 group hover:border-emerald-100 transition-all">
-                                        <div className="flex items-center gap-6">
-                                            <div className={`w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 ${tx.status === 'paid' ? 'bg-emerald-50 text-emerald-600' : tx.status === 'rejected' ? 'bg-red-50 text-red-600' : 'bg-orange-50 text-orange-600'}`}>
-                                                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                                            </div>
-                                            <div>
-                                                <h4 className="text-lg font-black text-[#2D241E] italic uppercase tracking-tight">{tx.billing_month}</h4>
-                                                <p className="text-[9px] font-black text-[#8C837D] uppercase tracking-widest mt-1">Status: <span className={tx.status === 'paid' ? 'text-emerald-600' : tx.status === 'rejected' ? 'text-red-500' : 'text-orange-500'}>{tx.status === 'paid' ? 'PAID' : tx.status.toUpperCase()}</span></p>
-                                                {tx.rejection_note && (
-                                                    <div className={`mt-4 p-4 rounded-2xl text-[10px] font-bold italic border ${tx.status === 'paid' ? 'bg-cyan-50 text-cyan-700 border-cyan-100' : 'bg-red-50 text-red-600 border-red-100'}`}>
-                                                        <span className="opacity-50 not-italic uppercase tracking-widest block mb-1">Admin Note:</span>
-                                                        "{tx.rejection_note}"
-                                                    </div>
-                                                 )}
-                                            </div>
-                                        </div>
-                                        <div className="text-right">
-                                            <p className="text-xl font-black text-[#2D241E] tracking-tighter">{formatPrice(tx.amount)}</p>
-                                        </div>
-                                    </div>
-                                ))}
-
-                                {(!transactions || transactions.length === 0) && (
-                                    <div className="py-20 text-center bg-neutral-50 rounded-[2.5rem] border-2 border-dashed border-neutral-100">
-                                        <p className="text-[10px] font-black text-neutral-300 uppercase tracking-widest">No transaction history recorded.</p>
-                                    </div>
-                                )}
-                            </div>
-                        </div>
+                        <a href="/tenant/helpdesk" className="px-10 py-5 bg-white border-2 border-neutral-100 rounded-2xl text-[10px] font-black uppercase tracking-widest text-[#064E3B] hover:border-emerald-500 transition-all shadow-sm">Open Support Ticket</a>
                     </div>
                 </div>
             </div>

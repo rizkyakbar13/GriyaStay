@@ -65,7 +65,7 @@ Route::middleware('auth')->group(function () {
         Route::post('/helpdesk', [TenantHelpdeskController::class, 'store'])->name('helpdesk.store');
         
         Route::get('/finance', [PaymentController::class, 'index'])->name('finance');
-        Route::get('/unit-info', function () { return Inertia::render('Tenant/UnitInfo/Index'); })->name('unit_info');
+        Route::get('/unit-info', [App\Http\Controllers\Tenant\UnitController::class, 'index'])->name('unit_info');
         
         Route::get('/payment/{id}', [PaymentController::class, 'checkout'])->name('payment.checkout');
         Route::post('/payment/{id}/receipt', [PaymentController::class, 'uploadReceipt'])->name('payment.receipt');

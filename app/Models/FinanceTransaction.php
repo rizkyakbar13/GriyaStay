@@ -9,9 +9,10 @@ class FinanceTransaction extends Model
     protected $fillable = [
         'user_id',
         'booking_id',
+        'tenant_name',
         'billing_month',
         'amount',
-        'status', // pending, lunas, tunggakan
+        'status', 
         'payment_receipt_path',
         'rejection_note',
     ];

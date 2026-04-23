@@ -8,28 +8,32 @@ use App\Models\RoomType;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 
+use App\Http\Requests\Admin\UpdateRoomRequest;
+use App\Http\Resources\RoomResource;
+use App\Services\RoomService;
+
 class RoomController extends Controller
 {
+    protected $roomService;
+
+    public function __construct(RoomService $roomService)
+    {
+        $this->roomService = $roomService;
+    }
+
     public function index()
     {
         return Inertia::render('Admin/Rooms/Index', [
-            'rooms' => Room::with('roomType')->get(),
-            'roomTypes' => RoomType::all(),
-            'users' => \App\Models\User::where('role', 'tenant')->get()
+            'rooms' => RoomResource::collection($this->roomService->getAllRooms()),
+            'roomTypes' => $this->roomService->getAllRoomTypes(),
+            'users' => $this->roomService->getAllTenants()
         ]);
     }
 
-    public function update(Request $request, $id)
+    public function update(UpdateRoomRequest $request, $id)
     {
-        $validated = $request->validate([
-            'status' => 'required|in:empty,occupied',
-            'occupant_name' => 'nullable|string|max:255',
-            'user_id' => 'nullable|exists:users,id',
-        ]);
+        $this->roomService->updateRoom($id, $request->validated());
 
-        $room = Room::findOrFail($id);
-        $room->update($validated);
-
-        return back()->with('success', 'Room status and occupant updated successfully.');
+        return back()->with('success', 'Room updated successfully.');
     }
 }

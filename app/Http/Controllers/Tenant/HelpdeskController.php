@@ -3,36 +3,32 @@
 namespace App\Http\Controllers\Tenant;
 
 use App\Http\Controllers\Controller;
-use App\Models\HelpdeskTicket;
-use Illuminate\Http\Request;
+use App\Http\Requests\Tenant\StoreHelpdeskTicketRequest;
+use App\Http\Resources\HelpdeskTicketResource;
+use App\Services\HelpdeskService;
 use Inertia\Inertia;
 
 class HelpdeskController extends Controller
 {
+    protected $helpdeskService;
+
+    public function __construct(HelpdeskService $helpdeskService)
+    {
+        $this->helpdeskService = $helpdeskService;
+    }
+
     public function index()
     {
+        $tickets = $this->helpdeskService->getTenantTickets();
+
         return Inertia::render('Tenant/Helpdesk/Index', [
-            'tickets' => HelpdeskTicket::where('user_id', auth()->id())
-                ->latest()
-                ->get()
+            'tickets' => HelpdeskTicketResource::collection($tickets)
         ]);
     }
 
-    public function store(Request $request)
+    public function store(StoreHelpdeskTicketRequest $request)
     {
-        $validated = $request->validate([
-            'title' => 'required|string|max:255',
-            'description' => 'required|string',
-            'room_number' => 'required|string',
-        ]);
-
-        $ticket = HelpdeskTicket::create([
-            'user_id' => auth()->id(),
-            'title' => $validated['title'],
-            'description' => $validated['description'],
-            'room_number' => $validated['room_number'],
-            'status' => 'pending',
-        ]);
+        $this->helpdeskService->createTicket($request->validated());
 
         return back()->with('success', 'Ticket submitted successfully!');
     }

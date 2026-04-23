@@ -3,32 +3,33 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Models\HelpdeskTicket;
-use Illuminate\Http\Request;
+use App\Http\Requests\Admin\UpdateHelpdeskRequest;
+use App\Http\Resources\HelpdeskTicketResource;
+use App\Services\HelpdeskService;
 use Inertia\Inertia;
 
 class HelpdeskController extends Controller
 {
+    protected $helpdeskService;
+
+    public function __construct(HelpdeskService $helpdeskService)
+    {
+        $this->helpdeskService = $helpdeskService;
+    }
+
     public function index()
     {
+        $tickets = $this->helpdeskService->getAllTickets();
+
         return Inertia::render('Admin/Helpdesk/Index', [
-            'tickets' => HelpdeskTicket::with('user')->latest()->get()
+            'tickets' => HelpdeskTicketResource::collection($tickets)
         ]);
     }
 
-    public function updateStatus(Request $request, $id)
+    public function updateStatus(UpdateHelpdeskRequest $request, $id)
     {
-        $validated = $request->validate([
-            'status' => 'required|in:pending,in_progress,resolved',
-            'admin_response' => 'nullable|string'
-        ]);
- 
-        $ticket = HelpdeskTicket::findOrFail($id);
-        $ticket->update([
-            'status' => $validated['status'],
-            'admin_response' => $validated['admin_response']
-        ]);
- 
-        return back()->with('success', 'Ticket status updated and notification triggered.');
+        $this->helpdeskService->updateTicket($id, $request->validated());
+
+        return back()->with('success', 'Ticket status updated.');
     }
 }

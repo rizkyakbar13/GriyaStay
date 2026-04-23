@@ -3,72 +3,39 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Models\FinanceTransaction;
-use Illuminate\Http\Request;
+use App\Http\Requests\Admin\UpdateFinanceRequest;
+use App\Http\Resources\FinanceTransactionResource;
+use App\Services\FinanceService;
 use Inertia\Inertia;
 
 class FinanceController extends Controller
 {
+    protected $financeService;
+
+    public function __construct(FinanceService $financeService)
+    {
+        $this->financeService = $financeService;
+    }
+
     public function index()
     {
+        $transactions = $this->financeService->getAllTransactions();
+
         return Inertia::render('Admin/Finance/Index', [
-            'transactions' => FinanceTransaction::with('user', 'booking')->latest()->get()
+            'transactions' => FinanceTransactionResource::collection($transactions)
         ]);
     }
 
     public function approve($id)
     {
-        $transaction = FinanceTransaction::with('booking')->findOrFail($id);
-        $transaction->update(['status' => 'paid']);
+        $this->financeService->approveTransaction($id);
         
-        if ($transaction->booking) {
-            $transaction->booking->update(['status' => 'approved']);
-        }
-        
-        return back()->with('success', 'Transaction approved and notification sent.');
+        return back()->with('success', 'Transaction approved.');
     }
 
-    public function reject(Request $request, $id)
+    public function update(UpdateFinanceRequest $request, $id)
     {
-        $validated = $request->validate([
-            'note' => 'nullable|string'
-        ]);
-
-        $transaction = FinanceTransaction::findOrFail($id);
-        $transaction->update([
-            'status' => 'rejected',
-            'rejection_note' => $validated['note']
-        ]);
-        
-        return back()->with('success', 'Transaction rejected.');
-    }
-
-    public function update(Request $request, $id)
-    {
-        $validated = $request->validate([
-            'amount' => 'required|numeric',
-            'billing_month' => 'required|string',
-            'status' => 'required|in:pending,paid,rejected',
-            'note' => 'nullable|string'
-        ]);
-
-        $transaction = FinanceTransaction::with(['booking', 'user'])->findOrFail($id);
-        $oldStatus = $transaction->status;
-        
-        $transaction->update([
-            'amount' => $validated['amount'],
-            'billing_month' => $validated['billing_month'],
-            'status' => $validated['status'],
-            'rejection_note' => $validated['note']
-        ]);
-
-        // Trigger side effects if status changed to paid
-        if ($validated['status'] === 'paid' && $oldStatus !== 'paid') {
-            if ($transaction->booking) {
-                $transaction->booking->update(['status' => 'approved']);
-            }
-            // Logic for sending notification can be added here
-        }
+        $this->financeService->updateTransaction($id, $request->validated());
 
         return back()->with('success', 'Transaction details updated.');
     }

@@ -10,8 +10,18 @@ use App\Models\Booking;
 use App\Models\FinanceTransaction;
 use Inertia\Inertia;
 
+use App\Http\Requests\Tenant\StoreBookingRequest;
+use App\Services\BookingService;
+
 class BookingController extends Controller
 {
+    protected $bookingService;
+
+    public function __construct(BookingService $bookingService)
+    {
+        $this->bookingService = $bookingService;
+    }
+
     public function catalog()
     {
         return Inertia::render('Tenant/Catalog', [
@@ -32,45 +42,10 @@ class BookingController extends Controller
         ]);
     }
 
-    public function store(Request $request)
+    public function store(StoreBookingRequest $request)
     {
-        $request->validate([
-            'room_type_id' => 'required|exists:room_types,id',
-            'duration_months' => 'required|integer|min:1',
-            'start_date' => 'required|date',
-            'tenant_name' => 'required|string|max:255',
-            'receipt' => 'required|image|mimes:jpeg,png,jpg|max:2048',
-        ]);
+        $this->bookingService->createBooking($request->validated() + ['receipt' => $request->file('receipt')], auth()->id());
 
-        $roomType = RoomType::find($request->room_type_id);
-        $totalAmount = $roomType->base_price * $request->duration_months;
-
-        $booking = Booking::create([
-            'user_id' => auth()->id(),
-            'room_type_id' => $request->room_type_id,
-            'start_date' => $request->start_date,
-            'end_date' => Carbon::parse($request->start_date)->addMonths((int) $request->duration_months),
-            'tenant_name' => $request->tenant_name,
-            'total_price' => $totalAmount,
-            'status' => 'pending',
-        ]);
-
-        // Handle receipt upload
-        $path = null;
-        if ($request->hasFile('receipt')) {
-            $path = $request->file('receipt')->store('receipts', 'public');
-        }
-
-        // Create finance transaction for admin to verify
-        FinanceTransaction::create([
-            'user_id' => auth()->id(),
-            'booking_id' => $booking->id,
-            'billing_month' => Carbon::parse($request->start_date)->format('F Y'),
-            'amount' => $totalAmount,
-            'status' => 'pending',
-            'payment_receipt_path' => $path,
-        ]);
-
-        return redirect()->route('tenant.finance')->with('message', 'Booking berhasil! Menunggu verifikasi admin.');
+        return redirect()->route('tenant.finance')->with('success', 'Booking successful! Awaiting admin verification.');
     }
 }

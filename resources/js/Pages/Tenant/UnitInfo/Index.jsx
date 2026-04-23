@@ -1,15 +1,15 @@
 import MainLayout from '@/Layouts/MainLayout';
 import { Head, Link } from '@inertiajs/react';
 
-export default function Index({ unit = {} }) {
-    // Sample data if empty
-    const displayUnit = {
-        number: '204',
-        type: 'Type Mawar',
-        status: 'Occupied',
-        period_start: '2026-04-01',
-        period_end: '2026-10-01',
-        features: ['Smart TV', 'Private Bathroom', 'King Size Bed', 'AC', 'Wi-Fi']
+export default function Index({ unit }) {
+    // Fallback if no unit is assigned yet
+    const displayUnit = unit?.data || {
+        room_number: 'N/A',
+        room_type: { name: 'Not Assigned' },
+        status: 'Unassigned',
+        period_start: '-',
+        period_end: '-',
+        features: ['N/A']
     };
 
     return (
@@ -28,12 +28,12 @@ export default function Index({ unit = {} }) {
                            <div className="relative z-10">
                                <div className="mb-12">
                                    <p className="text-[10px] font-black text-emerald-500 uppercase tracking-widest mb-2">Unit Number</p>
-                                   <p className="text-6xl font-black italic font-serif leading-none">{displayUnit.number}</p>
+                                   <p className="text-6xl font-black italic font-serif leading-none">{displayUnit.room_number}</p>
                                </div>
                                <div className="grid grid-cols-2 gap-8 pt-10 border-t border-white/5">
                                     <div>
                                         <p className="text-[9px] font-black text-white/30 uppercase tracking-[0.2em] mb-2">Suite Type</p>
-                                        <p className="text-lg font-bold">{displayUnit.type}</p>
+                                        <p className="text-lg font-bold">{displayUnit.room_type?.name}</p>
                                     </div>
                                     <div>
                                         <p className="text-[9px] font-black text-white/30 uppercase tracking-[0.2em] mb-2">Residency Status</p>

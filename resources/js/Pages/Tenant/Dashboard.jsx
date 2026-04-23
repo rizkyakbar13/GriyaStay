@@ -2,6 +2,8 @@ import MainLayout from '@/Layouts/MainLayout';
 import { Head, Link } from '@inertiajs/react';
 import ApplicationLogo from '@/Components/ApplicationLogo';
 
+import DashboardCards from './Partials/DashboardCards';
+
 export default function Dashboard({ auth }) {
     return (
         <MainLayout auth={auth}>
@@ -37,46 +39,7 @@ export default function Dashboard({ auth }) {
                         </div>
                     </div>
 
-                    <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-                        
-                        {/* Compact Action Card: Support (Service Tickets) */}
-                        <div className="bg-[#2D241E] rounded-[2.5rem] p-10 text-white shadow-xl relative overflow-hidden group hover:-translate-y-2 transition-all duration-500">
-                           <div className="absolute top-0 right-0 w-48 h-48 bg-emerald-600/5 rounded-full blur-[80px]"></div>
-                           <div className="relative z-10 flex flex-col h-full">
-                               <div className="w-12 h-12 bg-white/5 rounded-2xl flex items-center justify-center mb-8 border border-white/10 group-hover:bg-emerald-600 transition-colors">
-                                   <svg className="w-6 h-6 text-emerald-500 group-hover:text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z"></path></svg>
-                               </div>
-                               <h3 className="text-xl font-black mb-3 italic font-serif tracking-tight">Support Center</h3>
-                               <p className="text-white/30 mb-8 font-medium italic text-[11px] leading-relaxed flex-1">Report technical issues or facility complaints directly from your mobile device.</p>
-                               <Link href={route('tenant.helpdesk')} className="bg-emerald-600 hover:bg-emerald-500 text-white font-black py-4 rounded-xl text-[8px] uppercase tracking-[0.3em] text-center transition-all shadow-lg active:scale-95">Submit Report</Link>
-                           </div>
-                        </div>
-
-                        {/* Compact Action Card: Finance (Billing Verification) */}
-                        <div className="bg-white rounded-[2.5rem] p-10 shadow-lg shadow-[#F5F2F0] border border-[#F5F2F0] relative overflow-hidden group hover:-translate-y-2 transition-all duration-500">
-                            <div className="relative z-10 flex flex-col h-full">
-                               <div className="w-12 h-12 bg-emerald-50 rounded-2xl flex items-center justify-center mb-8 border border-emerald-100 group-hover:bg-[#2D241E] transition-colors">
-                                   <svg className="w-6 h-6 text-emerald-600 group-hover:text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
-                               </div>
-                               <h3 className="text-xl font-black mb-3 italic font-serif text-[#2D241E] tracking-tight">Billing & Finance</h3>
-                               <p className="text-[#8C837D] mb-8 font-medium italic text-[11px] leading-relaxed flex-1">Monitor monthly payment status and upload transfer proofs for instant verification.</p>
-                               <Link href={route('tenant.finance')} className="bg-[#2D241E] hover:bg-emerald-600 text-white font-black py-4 rounded-xl text-[8px] uppercase tracking-[0.3em] text-center transition-all shadow-lg active:scale-95">Check Bills</Link>
-                           </div>
-                        </div>
-
-                        {/* Compact Action Card: Unit */}
-                        <div className="bg-white rounded-[2.5rem] p-10 shadow-lg shadow-[#F5F2F0] border border-[#F5F2F0] relative overflow-hidden group hover:-translate-y-2 transition-all duration-500">
-                           <div className="relative z-10 flex flex-col h-full">
-                               <div className="w-12 h-12 bg-emerald-50 rounded-2xl flex items-center justify-center mb-8 border border-emerald-100 group-hover:bg-[#2D241E] transition-colors">
-                                   <svg className="w-6 h-6 text-emerald-500 group-hover:text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path></svg>
-                               </div>
-                               <h3 className="text-xl font-black mb-3 italic font-serif text-[#2D241E] tracking-tight">Unit Overview</h3>
-                               <p className="text-[#8C837D] mb-8 font-medium italic text-[11px] leading-relaxed flex-1">View your room facility details and check your active rental period status.</p>
-                               <Link href={route('tenant.unit_info')} className="bg-[#2D241E] hover:bg-emerald-600 text-white font-black py-4 rounded-xl text-[8px] uppercase tracking-[0.3em] text-center transition-all shadow-lg active:scale-95">Residence Info</Link>
-                           </div>
-                        </div>
-
-                    </div>
+                    <DashboardCards />
 
                     {/* Compact Information Area */}
                     <div className="mt-20 py-12 px-10 bg-white rounded-[2.5rem] border border-[#F5F2F0] shadow-md relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-8">
